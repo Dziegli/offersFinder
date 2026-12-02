@@ -1,19 +1,15 @@
-"name": Offer monitor
+name: Offer monitor
 
-"on":
-  schedule:
-    - cron: "*/15 * * * *"
+on:
+  push:
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  monitor:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
 
     steps:
+      - run: echo "Push trigger works"
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
