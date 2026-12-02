@@ -1,6 +1,6 @@
-name: Offer monitor
+"name": Offer monitor
 
-on:
+"on":
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
