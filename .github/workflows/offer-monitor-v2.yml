@@ -1,4 +1,4 @@
-name: Offer monitor
+name: Offer monitor 2
 
 on:
  workflow_dispatch:
