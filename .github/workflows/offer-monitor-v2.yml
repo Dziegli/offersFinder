@@ -3,7 +3,7 @@ name: Offer monitor 2
 on:
  workflow_dispatch:
  schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/45 * * * *"
   
 
 permissions:
