@@ -13,6 +13,26 @@ copy .env.example .env
 ```
 
 Ustaw `TELEGRAM_TOKEN` i `TELEGRAM_CHAT_ID` w `.env`. Adresy wyszukiwania i filtry są w [src/config/config.ts](src/config/config.ts).
+Konfiguracja znajduje się w tablicy `config.offers`. Każdy element opisuje jedną ofertę
+i może mieć własne `maxPrice`, `requiredKeywords`, `excludedKeywords` oraz `searchUrls`,
+więc można monitorować wiele różnych produktów niezależnie:
+
+```ts
+offers: [
+  {
+    maxPrice: 1300,
+    requiredKeywords: ["series s"],
+    excludedKeywords: ["uszkodzony"],
+    searchUrls: ["https://..."],
+  },
+  {
+    maxPrice: 2000,
+    requiredKeywords: ["steam deck", "oled"],
+    excludedKeywords: ["uszkodzony"],
+    searchUrls: ["https://..."],
+  },
+],
+```
 
 ## Uruchomienie lokalne
 
