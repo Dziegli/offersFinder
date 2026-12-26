@@ -1,34 +1,31 @@
 name: Offer monitor
 
 on:
-  push:
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  test:
+  monitor:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 4
     steps:
-      - run: echo "Push trigger works"
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
       - run: npm ci
-
       - run: npx playwright install --with-deps chromium
-
       - run: npm run build
-
       - run: xvfb-run --auto-servernum npm start
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           HEADLESS: "false"
-
       - name: Persist seen offers
         run: |
           git config user.name "github-actions[bot]"
